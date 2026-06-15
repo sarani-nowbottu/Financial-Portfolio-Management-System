@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - Empower Your Finances</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Finance Tracker</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="container">
+            <div class="hero-content">
+                <h2>Take Control of Your Finances, Effortlessly.</h2>
+                <p>Effortlessly track your income and expenses, set smart budgets, and gain clear insights into your financial well-being with our intuitive finance tracker.</p>
+                <a href="#get-started" class="button primary">Get Started</a>
+            </div>
+            <div class="hero-image">
+                <img src="ph.jpeg" alt="Financial Growth Illustration">
+            </div>
+        </section>
+
+        <section id="features" class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-item link-container" data-href="signin.html" style="cursor: pointer;">
+                    <i class="fas fa-chart-line fa-2x" style="color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h3>Spending Insights</h3>
+                    <p>Visualize your financial habits with detailed charts and reports, making it easy to understand where your money is going.</p>
+                </div>
+                <div class="feature-item link-container" data-href="signin.html" style="cursor: pointer;">
+                    <i class="fas fa-piggy-bank fa-2x" style="color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                    <h3>Smart Budgeting</h3>
+                    <p>Create and manage budgets for various categories, receive alerts, and stay aligned with your financial goals.</p>
+                </div>
+                <div class="feature-item link-container" data-href="signin.html" style="cursor: pointer;">
+                    <i class="fas fa-wallet fa-2x" style="color: var(--accent-color); margin-bottom: 1rem;"></i>
+                    <h3>Seamless Transaction Tracking</h3>
+                    <p>Record and categorize income and expenses quickly and efficiently, providing a clear overview of your cash flow.</p>
+                </div>
+                <div class="feature-item link-container" data-href="signin.html" style="cursor: pointer;">
+                    <i class="fas fa-shield-alt fa-2x" style="color: var(--danger-color); margin-bottom: 1rem;"></i>
+                    <h3>Secure and Private</h3>
+                    <p>Your financial data is protected with robust security measures, ensuring your peace of mind.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="get-started" class="container call-to-action">
+            <h2>Ready to Simplify Your Finances?</h2>
+            <p>Join thousands of users who are already empowered by taking control of their financial future with our intuitive tracker.</p>
+            <a href="signup.html" class="button primary">Sign Up for Free</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <?php echo date("Y"); ?> Finance Tracker. All rights reserved.</p>
+            <nav>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        const linkContainers = document.querySelectorAll('#features .link-container');
+
+        linkContainers.forEach(container => {
+            container.addEventListener('click', function() {
+                const href = this.getAttribute('data-href');
+                if (href) {
+                    window.location.href = href;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

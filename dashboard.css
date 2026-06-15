@@ -1,0 +1,401 @@
+/* Basic Reset and Body Styles */
+body, h1, h2, h3, p, ul, li, table, canvas {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f7f7f7;
+    color: #333;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+header {
+    background-color: var(--white);
+    padding: 1.5rem 0;
+    box-shadow: var(--box-shadow-light);
+}
+
+header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 1.5rem;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+header nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+header nav ul li a.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Main Dashboard Content */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.overview, .charts-section, .budget-summary, .recent-transactions {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.overview h2, .charts-section h2, .budget-summary h2, .recent-transactions h2 {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Overview Cards */
+.overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.balance-card {
+    background-color: #e6f4ea;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.balance-card:hover {
+    transform: scale(1.02);
+}
+
+.balance-card h2 {
+    font-size: 1.4em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.balance-card .amount {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #28a745;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Overview Summary Cards */
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.overview-cards .card {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.overview-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.overview-cards .card h3 {
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.overview-cards .card .amount {
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+.overview-cards .card.income .amount {
+    color: #17a2b8;
+}
+
+.overview-cards .card.expenses .amount {
+    color: #dc3545;
+}
+
+/* Charts Section */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.chart-item {
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.chart-item h3 {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    color: #555;
+    font-weight: 500;
+}
+
+.chart-item canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+  
+
+/* Budget Section */
+.budget-items {
+    margin-bottom: 25px;
+}
+
+.budget-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.budget-item .category {
+    flex-basis: 30%;
+    font-weight: 500;
+    color: #444;
+}
+
+.budget-item .progress-bar {
+    flex-grow: 1;
+    background-color: #ddd;
+    border-radius: 8px;
+    height: 12px;
+    margin: 0 15px;
+    overflow: hidden;
+}
+
+.budget-item .progress-bar .progress {
+    background-color: #ffc107;
+    height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.budget-item .amount {
+    flex-basis: 25%;
+    text-align: right;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Transactions */
+.recent-transactions table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.recent-transactions th, .recent-transactions td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.recent-transactions th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.recent-transactions tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.recent-transactions td.expense {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+.recent-transactions td.income {
+    color: #28a745;
+    font-weight: 500;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.button.secondary {
+    background-color: #6c757d;
+    color: #fff;
+    border: 1px solid #6c757d;
+}
+
+.button.secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* Add these styles to your budgeting.css */
+
+/* Ensure charts maintain aspect ratio */
+
+  
+  /* Summary card styling */
+.summary-card {
+    text-align: center;
+    padding: 1.5rem;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+  
+.summary-card h3 {
+    font-size: 1rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+}
+  
+.summary-card p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+  
+.summary-card p.negative {
+    color: var(--danger);
+}
+
+.progress-text {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 2px rgba(0,0,0,0.5);
+    z-index: 1;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #333;
+    padding: 1.5em 0;
+    text-align: center;
+    margin-top: 40px;
+    border-radius: 8px;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+footer nav ul {
+    list-style: none;
+    display: flex;
+}
+
+footer nav ul li {
+    margin-left: 20px;
+}
+
+footer nav ul li a {
+    color: #333;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+footer nav ul li a:hover {
+    opacity: 1;
+}
+
+/* Nuclear option - add at the end of your CSS */
+header nav ul li a {
+    all: unset !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+    transition: color var(--transition-fast) !important;
+    padding: 0.5rem 0 !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+}
+
+header nav ul li a:hover {
+    color: var(--primary-color) !important;
+}
+
+header nav ul li a.active {
+    color: var(--primary-color) !important;
+    font-weight: 600 !important;
+}

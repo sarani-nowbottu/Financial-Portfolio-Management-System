@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Finance Tracker</h1>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.php">Dashboard</a></li>
+                    <li><a href="transactions.php">Transactions</a></li>
+                    <li><a href="budgeting.php">Budgeting</a></li>
+                    <li><a href="settings.html" class="active">Settings</a></li>
+                    <li><a href="logout.php">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container settings-page">
+        <section class="account-settings">
+            <h2>Account Settings</h2>
+            <div class="setting-item">
+                <h3>Profile Information</h3>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" value="[User Name]">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" value="[User Email]" readonly>
+                        <small>Email cannot be changed.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone:</label>
+                        <input type="tel" id="phone" name="phone" value="[User Phone]">
+                    </div>
+                    <button type="submit" class="button secondary">Update Profile</button>
+                </form>
+            </div>
+
+            <div class="setting-item">
+                <h3>Password</h3>
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label for="current_password">Current Password:</label>
+                        <input type="password" id="current_password" name="current_password">
+                    </div>
+                    <div class="form-group">
+                        <label for="new_password">New Password:</label>
+                        <input type="password" id="new_password" name="new_password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm New Password:</label>
+                        <input type="password" id="confirm_password" name="confirm_password">
+                    </div>
+                    <button type="submit" class="button secondary">Change Password</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="preferences-settings">
+            <h2>Preferences</h2>
+            <div class="setting-item">
+                <h3>Default Currency</h3>
+                <form id="currencyForm">
+                    <div class="form-group">
+                        <label for="default_currency">Select Currency:</label>
+                        <select id="default_currency" name="default_currency">
+                            <option value="inr" selected>INR (Indian Rupee)</option>
+                            <option value="usd">USD (United States Dollar)</option>
+                            <option value="eur">EUR (Euro)</option>
+                            </select>
+                    </div>
+                    <button type="submit" class="button secondary">Save Currency</button>
+                </form>
+            </div>
+
+            <div class="setting-item">
+                <h3>Notifications</h3>
+                <form id="notificationForm">
+                    <div class="form-group">
+                        <input type="checkbox" id="email_notifications" name="email_notifications" checked>
+                        <label for="email_notifications">Receive email notifications</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="checkbox" id="push_notifications" name="push_notifications">
+                        <label for="push_notifications">Receive push notifications (if available)</label>
+                    </div>
+                    <button type="submit" class="button secondary">Save Notifications</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="data-management">
+            <h2>Data Management</h2>
+            <div class="setting-item">
+                <h3>Export Data</h3>
+                <p>Export your transaction history and budget data.</p>
+                <button class="button secondary">Export as CSV</button>
+            </div>
+            <div class="setting-item danger">
+                <h3>Delete Account</h3>
+                <p>Permanently delete your account and all associated data. This action cannot be undone.</p>
+                <button class="button danger">Delete Account</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Finance Tracker. All rights reserved.</p>
+            <nav>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+/* You can extend or create a new CSS file for this page */
+/* Consider sharing common styles from dashboard.css */
+
+/* Basic Reset and Body Styles (if not sharing) */
+body, h1, h2, h3, p, ul, li, table, form, input, select, textarea, button, canvas {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f7f7f7;
+    color: #333;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    background-color: var(--white);
+    padding: 1.5rem 0;
+    box-shadow: var(--box-shadow-light);
+}
+
+header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 1.5rem;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+header nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+header nav ul li a.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+
+main.transactions-page {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.add-transaction, .transaction-list, .transactions-charts {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.add-transaction h2, .transaction-list h2, .transactions-charts h2 {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.button.primary {
+    background-color: #007bff;
+    color: #fff;
+    border: 1px solid #007bff;
+}
+
+.button.primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.button.secondary {
+    background-color: #6c757d;
+    color: #fff;
+    border: 1px solid #6c757d;
+}
+
+.button.secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+.filter-options {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.filter-options label {
+    font-weight: 500;
+    color: #555;
+}
+
+.filter-options select,
+.filter-options input[type="text"],
+.filter-options button {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+.filter-options button {
+    padding: 10px 15px;
+}
+
+.transaction-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.transaction-list th, .transaction-list td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-list th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.transaction-list tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.transaction-list td.income {
+    color: #28a745;
+    font-weight: 500;
+}
+
+.transaction-list td.expense {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.transactions-charts {
+    margin-top: 30px;
+}
+
+.transactions-charts .charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.transactions-charts .chart-item {
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.transactions-charts .chart-item h3 {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    color: #555;
+    font-weight: 500;
+}
+
+.transactions-charts .chart-item canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+footer {
+    background-color: #f7f7f7;
+    color: #777;
+    padding: 1.5em 0;
+    text-align: center;
+    margin-top: 40px;
+    border-radius: 8px;
+    border-top: 1px solid #eee;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+footer nav ul {
+    list-style: none;
+    display: flex;
+}
+
+footer nav ul li {
+    margin-left: 20px;
+}
+
+footer nav ul li a {
+    color: #777;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+footer nav ul li a:hover {
+    opacity: 1;
+}
